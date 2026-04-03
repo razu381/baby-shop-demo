@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beba Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:        #f0ebe3;
+  --white:     #ffffff;
+  --card-bg:   #faf8f5;
+  --border:    #e8e1d9;
+  --terra:     #c96b55;
+  --terra-lt:  #f2ddd8;
+  --terra-btn: #f0d8d3;
+  --green-bdg: #4c8c5e;
+  --green-lt:  #d8edd8;
+  --amber-bdg: #9a6c10;
+  --amber-lt:  #fdecc8;
+  --text1:     #2b2520;
+  --text2:     #6b5e56;
+  --text3:     #9e9088;
+  --radius:    12px;
+  --radius-lg: 16px;
+  --shadow:    0 2px 12px rgba(0,0,0,0.07);
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Inter', sans-serif;
+  color: var(--text1);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ─── CONTAINER ─── */
+.container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* ─── NAV ─── */
+.nav-wrap {
+  padding: 14px 0 0;
+}
+
+nav {
+  background: var(--white);
+  border-radius: 40px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  box-shadow: var(--shadow);
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--bg);
+  border-radius: 30px;
+  padding: 6px 14px 6px 10px;
+  text-decoration: none;
+  color: var(--text1);
+  font-size: 13px;
+  font-weight: 600;
+  margin-right: 10px;
+  white-space: nowrap;
+}
+
+.nav-logo-circle {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--text3);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.nav-logo-circle::after {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--text3);
+  border-radius: 50%;
+}
+
+nav a.nav-link {
+  text-decoration: none;
+  color: var(--text2);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 7px 16px;
+  border-radius: 30px;
+  transition: background .18s, color .18s;
+  white-space: nowrap;
+}
+
+nav a.nav-link:hover { background: var(--bg); color: var(--text1); }
+
+/* ─── HERO ─── */
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 95dvh;
+  overflow: hidden;
+  margin: 14px 0 0;
+}
+
+.hero-left {
+  padding: 52px 40px 52px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: var(--bg);
+}
+
+.hero-left h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(30px, 3.6vw, 48px);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--text1);
+  margin-bottom: 12px;
+}
+
+.hero-left p {
+  font-size: 13px;
+  color: var(--text2);
+  margin-bottom: 28px;
+}
+
+.hero-btns {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.btn-terra {
+  background: var(--terra);
+  color: #fff;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-terra:hover { background: #b85e4a; }
+
+.btn-outline-hero {
+  background: var(--white);
+  color: var(--text1);
+  border: 1.5px solid var(--border);
+  padding: 10px 22px;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .2s;
+  text-decoration: none;
+  display: inline-block;
+}
+
+.btn-outline-hero:hover { border-color: var(--terra); }
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+  min-height: 320px;
+  background: url('/images//hero-bg.jpg');
+  background-size: cover;
+  background-position: center top;
+}
+
+.hero-right img {
+  display: none;
+}
+
+.hero-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--bg) 0%, rgba(240,235,227,0.5) 12%, transparent 22%);
+  z-index: 1;
+}
+/* ─── CATEGORY PILLS ─── */
+/* .cat-card {
+  margin: 18px 0 0;
+  padding: 14px 18px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.cat-card::-webkit-scrollbar { display: none; }
+
+.cat-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 6px 16px 6px 6px;
+  border-radius: 30px;
+  border: 1.5px solid var(--border);
+  background: var(--white);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: border-color .18s, color .18s;
+}
+.cat-pill:hover { border-color: var(--terra); color: var(--text1); }
+
+.cat-thumb {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  object-fit: cover;
+  overflow: hidden;
+} */
+
+.cat-card {
+  margin: 18px 0 0;
+  padding: 18px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.cat-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 28px 14px 10px;
+  border-radius: var(--radius);
+  border: none;
+  background: linear-gradient(135deg, #f5ede8 0%, #fdf6f0 60%, #f0e8e0 100%);
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text2);
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: opacity .18s, transform .18s;
+  min-width: 180px;
+}
+.cat-pill:hover { opacity: .85; transform: translateY(-1px); }
+
+.cat-thumb {
+  width: 58px; height: 58px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  object-fit: cover;
+  overflow: hidden;
+}
+
+/* ─── SECTION TITLE ─── */
+.sec-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text1);
+  margin: 24px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.sec-title::before,
+.sec-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e8c5bc;
+}
+
+/* ─── PRODUCTS ─── */
+.products-section {
+  margin: 18px 0 0;
+  background: transparent;
+  border-radius: var(--radius-lg);
+  padding: 0 16px 20px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.prod-card {
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+.prod-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(0,0,0,.10); }
+
+.prod-img {
+  width: 100%;
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.prod-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s;
+}
+
+.prod-card:hover .prod-img img { transform: scale(1.04); }
+
+.prod-badge {
+  position: absolute;
+  top: 8px; left: 8px;
+  padding: 3px 9px;
+  border-radius: 20px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: .2px;
+  z-index: 1;
+}
+.badge-best { background: var(--amber-lt); color: var(--amber-bdg); }
+.badge-org  { background: var(--green-lt); color: var(--green-bdg); }
+
+.prod-info { padding: 12px 12px 14px; }
+.prod-name { font-size: 13px; font-weight: 500; color: var(--text1); margin-bottom: 3px; }
+.prod-price { font-size: 14px; font-weight: 700; color: var(--text1); margin-bottom: 10px; }
+
+.btn-add {
+  width: 100%;
+  background: var(--terra-btn);
+  color: var(--terra);
+  border: 1px solid #e8c5bc;
+  padding: 8px 0;
+  border-radius: 30px;
+  font-family: 'Inter', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.btn-add:hover { background: var(--terra); color: #fff; }
+
+/* ─── TRUST BAR ─── */
+.trust-bar {
+  margin: 14px 0 0;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 18px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  box-shadow: var(--shadow);
+}
+.trust-item {
+  display: flex; align-items: center; gap: 9px;
+  padding: 0 18px;
+  border-right: 1px solid var(--border);
+}
+.trust-item:last-child { border-right: none; }
+.trust-icon { flex-shrink: 0; display: flex; }
+.trust-label { font-size: 12.5px; font-weight: 500; color: var(--text2); }
+
+/* ─── BANNERS ─── */
+.banners-wrap {
+  margin: 14px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.banner {
+  border-radius: var(--radius);
+  overflow: hidden;
+  position: relative;
+  height: 140px;
+  cursor: pointer;
+}
+.banner img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s;
+}
+.banner:hover img { transform: scale(1.06); }
+
+.banner-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(0,0,0,.52) 0%, transparent 55%);
+  display: flex; align-items: flex-end;
+  padding: 14px 16px;
+}
+.banner-label {
+  color: #fff;
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 600;
+  text-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+
+/* ─── TESTIMONIALS ─── */
+.testi-wrap {
+  margin: 14px 0 0;
+  background: transparent;
+
+}
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.testi-item {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+}
+.testi-text {
+  font-size: 12.5px; color: var(--text2); font-style: italic;
+  margin-bottom: 8px; line-height: 1.55;
+}
+.testi-text::before {
+  content: '\201C\201C ';
+  color: var(--text3); font-style: normal; font-size: 11px;
+}
+.testi-author { font-size: 12px; color: var(--text2); font-weight: 500; }
+
+/* ─── BLOG ─── */
+.blog-wrap {
+  margin: 14px 0 0;
+}
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.blog-card {
+  border-radius: var(--radius); overflow: hidden;
+  border: 1px solid var(--border); background: var(--card-bg);
+  cursor: pointer; transition: transform .2s;
+}
+.blog-card:hover { transform: translateY(-2px); }
+.blog-img { height: 140px; overflow: hidden; }
+.blog-img img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s;
+}
+.blog-card:hover .blog-img img { transform: scale(1.05); }
+
+.blog-body { padding: 14px 14px 16px; }
+.blog-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 14.5px; font-weight: 700; color: var(--text1);
+  margin-bottom: 6px; line-height: 1.35;
+}
+.blog-text { font-size: 12px; color: var(--text3); margin-bottom: 12px; line-height: 1.5; }
+.btn-add-sm {
+  background: var(--terra-btn); color: var(--terra);
+  border: 1px solid #e8c5bc; padding: 8px 18px;
+  border-radius: 30px; font-family: 'Inter', sans-serif;
+  font-size: 12.5px; font-weight: 600; cursor: pointer;
+  transition: background .18s, color .18s;
+}
+.btn-add-sm:hover { background: var(--terra); color: #fff; }
+
+/* ─── NEWSLETTER ─── */
+.newsletter {
+  margin: 14px 0 0;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 18px 24px;
+  display: flex; align-items: center; gap: 16px;
+  box-shadow: var(--shadow); flex-wrap: wrap;
+}
+.nl-label { font-size: 14px; font-weight: 600; color: var(--text1); white-space: nowrap; }
+.nl-form {
+  display: flex; align-items: center; flex: 1; min-width: 260px;
+  border: 1.5px solid var(--border); border-radius: 30px;
+  overflow: hidden; background: var(--bg); padding: 4px 4px 4px 16px;
+}
+.nl-input {
+  flex: 1; border: none; background: transparent;
+  font-family: 'Inter', sans-serif; font-size: 13px;
+  color: var(--text1); outline: none; min-width: 0;
+}
+.nl-input::placeholder { color: var(--text3); }
+
+/* ─── FOOTER ─── */
+footer {
+  margin: 20px -20px 0;
+  padding: 16px 36px 28px;
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: wrap; gap: 10px;
+}
+.footer-links { display: flex; gap: 22px; }
+.footer-links a { font-size: 12.5px; color: var(--text2); text-decoration: none; transition: color .18s; }
+.footer-links a:hover { color: var(--terra); }
+.footer-socials { display: flex; gap: 8px; }
+.soc {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--text3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text2); cursor: pointer;
+  transition: border-color .18s, color .18s; text-decoration: none;
+}
+.soc:hover { border-color: var(--terra); color: var(--terra); }
+.soc svg { width: 14px; height: 14px; }
+</style>
+</head>
+<body>
+
+<!-- ═══ NAV (1140px container) ═══ -->
+<div class="container">
+<div class="nav-wrap">
+  <nav>
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-circle"></div>
+      Odjeća
+    </a>
+    <a href="#" class="nav-link">Igračke</a>
+    <a href="#" class="nav-link">Igračke</a>
+    <a href="#" class="nav-link">Njega</a>
+    <a href="#" class="nav-link">Oprema</a>
+    <a href="#" class="nav-link">Pokloni</a>
+  </nav>
+</div>
+</div>
+
+<!-- ═══ HERO (full width) ═══ -->
+<section class="hero">
+  <div class="hero-left">
+    <h1>Sigurno i nježno<br>za vaše najmlade</h1>
+    <p>Pažljivo odabrani proizvodi za bezbrižno roditeljstvo</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-terra">Kupuj sada</a>
+      <a href="#" class="btn-outline-hero">Pogledaj novosti</a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <img
+      src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?w=900&h=600&fit=crop&crop=faces,center&auto=format&q=80"
+      alt="Majka i beba"
+      onerror="this.src='https://images.unsplash.com/photo-1609220136736-443140cfeaa9?w=900&h=600&fit=crop&auto=format&q=80'"
+    >
+  </div>
+</section>
+
+<!-- ═══ CONTENT (1140px container) ═══ -->
+<div class="container">
+
+<!-- ═══ CATEGORY PILLS ═══ -->
+<div class="cat-card">
+  <a href="#" class="cat-pill">
+    <img class="cat-thumb" src="images/pexels-polesietoys-4488198.jpg" alt="0-6 mjeseci">
+    0-6 mjeseci
+  </a>
+  <a href="#" class="cat-pill">
+    <img class="cat-thumb" src="images/pexels-polesietoys-4487835.jpg" alt="6-12 mjeseci">
+    6-12 mjeseci
+  </a>
+  <a href="#" class="cat-pill">
+    <img class="cat-thumb" src="images/pexels-polesietoys-4491563.jpg" alt="Odjeća">
+    Odjeća
+  </a>
+  <a href="#" class="cat-pill">
+    <img class="cat-thumb" src="images/pexels-polesietoys-4491719.jpg" alt="Igračke">
+    Igračke
+  </a>
+  <a href="#" class="cat-pill">
+    <img class="cat-thumb" src="images/pexels-polesietoys-5997648.jpg" alt="Pokloni">
+    Pokloni
+  </a>
+</div>
+
+
+<!-- ═══ BEST SELLERS ═══ -->
+<div class="products-section">
+  <h2 class="sec-title">Najprodavanije</h2>
+  <div class="products-grid">
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/pexels-polesietoys-31137007.jpg" alt="Pamučna Bodica">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Pamučna Bodica</div>
+        <div class="prod-price">119kn</div>
+        <button class="btn-add">Dodaj u košaricu</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/pexels-polesietoys-32432126.jpg" alt="Drvena Zvečkica">
+        <span class="prod-badge badge-best">Bestseller</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Drvena Zvečkica</div>
+        <div class="prod-price">89kn</div>
+        <button class="btn-add">Dodaj u košaricu</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/pexels-polesietoys-6139412.jpg" alt="Organski Set">
+        <span class="prod-badge badge-org">Organic</span>
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Organski Set</div>
+        <div class="prod-price">249kn</div>
+        <button class="btn-add">Dodaj u košaricu</button>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div class="prod-img">
+        <img src="images/pexels-polesietoys-27738372.jpg" alt="Plišani Zeko">
+      </div>
+      <div class="prod-info">
+        <div class="prod-name">Plišani Zeko</div>
+        <div class="prod-price">139kn</div>
+        <button class="btn-add">Dodaj u košaricu</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <span class="trust-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#6b8c78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    </span>
+    <span class="trust-label">Sigurni materijali</span>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5a8c5a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c1.25-1.25 2.5-2.5 4-3 2.5-1 5 0 7-1s3.5-3 5.5-3.5S22 15 22 15"/><path d="M2 22c2-5 4-9 8-12s7-3 10-1"/></svg>
+    </span>
+    <span class="trust-label">Organic proizvodi</span>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a6c50" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+    </span>
+    <span class="trust-label">Dostava 1-2 dana</span>
+  </div>
+  <div class="trust-item">
+    <span class="trust-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b87c60" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.5"/></svg>
+    </span>
+    <span class="trust-label">Jednostavan povrat</span>
+  </div>
+</div>
+
+
+<!-- ═══ BANNERS ═══ -->
+<div class="banners-wrap">
+  <div class="banner">
+    <img src="images/pexels-mikhail-nilov-8923958.jpg" alt="Za novorođenčad">
+    <div class="banner-overlay"><span class="banner-label">Za novorođenčad</span></div>
+  </div>
+  <div class="banner">
+    <img src="images/pexels-sparkphotopro-10831693.jpg" alt="Must-have za mame">
+    <div class="banner-overlay"><span class="banner-label">Must-have za mame</span></div>
+  </div>
+  <div class="banner">
+    <img src="images/pexels-tara-winstead-6692959.jpg" alt="Starter paketi">
+    <div class="banner-overlay"><span class="banner-label">Starter paketi</span></div>
+  </div>
+</div>
+
+
+<!-- ═══ TESTIMONIALS ═══ -->
+<div class="testi-wrap">
+  <h2 class="sec-title">Što kažu roditelji</h2>
+  <div class="testi-grid">
+    <div class="testi-item">
+      <p class="testi-text">Odlična kvaliteta, sve preporučam!</p>
+      <div class="testi-author">— Ana M.</div>
+    </div>
+    <div class="testi-item">
+      <p class="testi-text">Brza dostava i super proizvodi.</p>
+      <div class="testi-author">— Petra K.</div>
+    </div>
+    <div class="testi-item">
+      <p class="testi-text">Osjećam se sigurno kupujući ovdje.</p>
+      <div class="testi-author">— Ivan D.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ BLOG ═══ -->
+<div class="blog-wrap">
+  <h2 class="sec-title">Savjeti za roditelje</h2>
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-img">
+        <img src="images/pexels-cottonbro-3662668.jpg" alt="Kako pripremiti dolazak bebe">
+      </div>
+      <div class="blog-body">
+        <div class="blog-title">Kako pripremiti dolazak bebe</div>
+        <p class="blog-text">Pođemo kroz najvažnije stvari koje svaki roditelj treba imati za novog člana obitelji.</p>
+        <button class="btn-add-sm">Dodaj u košaricu</button>
+      </div>
+    </div>
+    <div class="blog-card">
+      <div class="blog-img">
+        <img src="images/pexels-cottonbro-3662646.jpg" alt="Top 5 proizvoda za novorođenče">
+      </div>
+      <div class="blog-body">
+        <div class="blog-title">Top 5 proizvoda za novorođenče</div>
+        <p class="blog-text">Doznajte savršenu belju nešto za bebe, nešto za hnije od naših stručnjaka.</p>
+        <button class="btn-add-sm">Dodaj u košaricu</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══ NEWSLETTER ═══ -->
+<div class="newsletter">
+  <span class="nl-label">Dobij - 10% ne prvu kupnju</span>
+  <div class="nl-form">
+    <input class="nl-input" type="email" placeholder="Vaša e-mail adresa">
+    <button class="btn-terra" style="padding:9px 18px;font-size:13px;white-space:nowrap;border-radius:30px;">Pretplati se</button>
+  </div>
+</div>
+
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="footer-links">
+    <a href="#">Kontakt</a>
+    <a href="#">Dostava i povrat</a>
+    <a href="#">FAQ</a>
+    <a href="#">Uvjeti korištenja</a>
+  </div>
+  <div class="footer-socials">
+    <a href="#" class="soc" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    </a>
+    <a href="#" class="soc" aria-label="Facebook">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+    </a>
+  </div>
+</footer>
+
+</div><!-- /.container -->
+
+</body>
+</html>

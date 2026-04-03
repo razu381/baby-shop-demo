@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beba Shop - Design Versions</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-ivory: #fdf6ee;
+            --color-sand: #f5e6c8;
+            --color-terracotta: #D85A30;
+            --color-espresso: #1a1612;
+            --color-border: rgba(26, 22, 18, 0.08);
+
+            --font-display: 'DM Serif Display', Georgia, serif;
+            --font-body: 'DM Sans', system-ui, sans-serif;
+
+            --radius-md: 16px;
+            --radius-lg: 20px;
+            --shadow-card: 0 4px 24px rgba(26, 22, 18, 0.07);
+            --shadow-card-hover: 0 12px 40px rgba(26, 22, 18, 0.12);
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--color-ivory);
+            color: var(--color-espresso);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            padding: 60px 20px 40px;
+            text-align: center;
+            background: var(--color-sand);
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .header h1 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .header p {
+            font-size: 1rem;
+            color: var(--color-espresso);
+            opacity: 0.7;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .versions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .version-card {
+            background: white;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .version-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+
+        .version-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 500;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .version-badge.v1 { background: #E8F4FD; color: #1E88E5; }
+        .version-badge.v2 { background: #FFF4E6; color: #F57C00; }
+        .version-badge.v3 { background: #FDF0E8; color: #D85A30; }
+
+        .version-content {
+            padding: 32px;
+        }
+
+        .version-number {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            font-weight: 400;
+            color: var(--color-terracotta);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .version-title {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+        }
+
+        .version-description {
+            font-size: 0.95rem;
+            color: var(--color-espresso);
+            opacity: 0.7;
+            line-height: 1.7;
+            margin-bottom: 24px;
+        }
+
+        .version-features {
+            list-style: none;
+            margin-bottom: 24px;
+        }
+
+        .version-features li {
+            font-size: 0.9rem;
+            padding: 6px 0;
+            padding-left: 24px;
+            position: relative;
+            color: var(--color-espresso);
+            opacity: 0.8;
+        }
+
+        .version-features li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--color-terracotta);
+            font-size: 12px;
+        }
+
+        .version-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            color: var(--color-terracotta);
+            font-size: 0.95rem;
+            transition: gap 0.2s ease;
+        }
+
+        .version-card:hover .version-link {
+            gap: 12px;
+        }
+
+        .version-link::after {
+            content: '→';
+            font-size: 1.1rem;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-espresso);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .versions-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .version-content {
+                padding: 24px;
+            }
+
+            .version-number {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <h1>Beba Shop</h1>
+        <p>Design evolution for a premium baby products e-commerce experience</p>
+    </header>
+
+    <main class="container">
+        <div class="versions-grid">
+            <!-- Version 1 -->
+            <a href="baby-shop-1.html" class="version-card">
+                <div class="version-content">
+                    <span class="version-badge v1">Initial</span>
+                    <div class="version-number">01</div>
+                    <h2 class="version-title">Original Design</h2>
+                    <p class="version-description">The foundational layout and structure for the Beba Shop e-commerce experience.</p>
+                    <ul class="version-features">
+                        <li>Basic product grid layout</li>
+                        <li>Simple navigation</li>
+                        <li>Core sections established</li>
+                        <li>Functional cart system</li>
+                    </ul>
+                    <span class="version-link">View Design</span>
+                </div>
+            </a>
+
+            <!-- Version 2 -->
+            <a href="baby-shop-2.html" class="version-card">
+                <div class="version-content">
+                    <span class="version-badge v2">Enhanced</span>
+                    <div class="version-number">02</div>
+                    <h2 class="version-title">Playful Edition</h2>
+                    <p class="version-description">A vibrant, colorful iteration focused on fun and playfulness for the baby products audience.</p>
+                    <ul class="version-features">
+                        <li>Rainbow color palette</li>
+                        <li>Rounded typography (Baloo 2, Fredoka)</li>
+                        <li>Animated emoji decorations</li>
+                        <li>Confetti interactions</li>
+                        <li>Bouncy animations</li>
+                    </ul>
+                    <span class="version-link">View Design</span>
+                </div>
+            </a>
+
+            <!-- Version 3 -->
+            <a href="baby-shop-3.html" class="version-card">
+                <div class="version-content">
+                    <span class="version-badge v3">Premium</span>
+                    <div class="version-number">03</div>
+                    <h2 class="version-title">Editorial Boutique</h2>
+                    <p class="version-description">Premium redesign targeting an artisanal, high-end aesthetic inspired by brands like Konges Sløjd and Liewood.</p>
+                    <ul class="version-features">
+                        <li>DM Serif Display + DM Sans typography</li>
+                        <li>Warm ivory, sand & terracotta palette</li>
+                        <li>Outlined badges & refined cards</li>
+                        <li>Asymmetric hero layout</li>
+                        <li>Subtle micro-interactions</li>
+                        <li>Respects prefers-reduced-motion</li>
+                    </ul>
+                    <span class="version-link">View Design</span>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>Beba Shop Design Showcase &copy; 2025</p>
+    </footer>
+</body>
+</html>
